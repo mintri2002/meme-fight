@@ -130,6 +130,21 @@ const VI_TEXT = {
   chCleared: '✓ ĐÃ HẠ',
   chReady: '⚔ SẴN SÀNG',
   campaign5Header: 'CAMPAIGN · 7 CHƯƠNG (42 BOSS)',
+  btnDonate: '☕ ỦNG HỘ',
+  donateHeader: '☕ ỦNG HỘ NHÀ PHÁT TRIỂN',
+  donateTabVn: '🇻🇳 Việt Nam (VietQR)',
+  donateTabIntl: '🌍 Quốc tế (PayPal)',
+  donateVnDesc: 'Quét mã VietQR bằng mọi app ngân hàng Việt Nam hoặc MoMo (0% phí). Cảm ơn bạn đã tiếp lửa cho các bản cập nhật mới!',
+  donateBankLabel: 'Ngân hàng',
+  donateAcctLabel: 'Số tài khoản',
+  donateOwnerLabel: 'Chủ tài khoản',
+  donateNoteLabel: 'Nội dung gợi ý',
+  donateCopyStk: '📋 COPY STK',
+  donateCopiedStk: 'Đã copy STK: {stk}',
+  donateIntlDesc: 'Game hoàn toàn miễn phí với 80 nhân vật meme! Nếu bạn ở nước ngoài, có thể ủng hộ qua PayPal trên trang itch.io chính thức.',
+  donateOpenPaypal: '💖 ỦNG HỘ QUA PAYPAL (ITCH.IO)',
+  donateCopyLink: '📋 COPY LINK',
+  donateCopiedLink: 'Đã copy link ủng hộ!',
 };
 
 const EN_TEXT: typeof VI_TEXT = {
@@ -239,6 +254,21 @@ const EN_TEXT: typeof VI_TEXT = {
   chCleared: '✓ CLEARED',
   chReady: '⚔ READY',
   campaign5Header: 'CAMPAIGN · 7 CHAPTERS (42 BOSSES)',
+  btnDonate: '☕ DONATE',
+  donateHeader: '☕ SUPPORT THE DEVELOPER',
+  donateTabVn: '🇻🇳 Vietnam (VietQR)',
+  donateTabIntl: '🌍 International (PayPal)',
+  donateVnDesc: 'Scan VietQR with any Vietnamese banking app or MoMo (0% fee). Thank you for fueling future meme fighters & updates!',
+  donateBankLabel: 'Bank',
+  donateAcctLabel: 'Account No.',
+  donateOwnerLabel: 'Account Name',
+  donateNoteLabel: 'Note',
+  donateCopyStk: '📋 COPY ACCOUNT NO.',
+  donateCopiedStk: 'Copied account number: {stk}',
+  donateIntlDesc: 'Meme Fight is 100% free with 80 global meme fighters! Support the dev via PayPal on our official itch.io page to fuel new fighters & updates.',
+  donateOpenPaypal: '💖 DONATE VIA PAYPAL (ITCH.IO)',
+  donateCopyLink: '📋 COPY LINK',
+  donateCopiedLink: 'Copied support link!',
 };
 
 export type TextKey = keyof typeof VI_TEXT;

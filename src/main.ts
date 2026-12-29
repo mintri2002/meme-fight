@@ -140,6 +140,7 @@ class MemeFightApp {
       commandGroup: 'all',
       commandFighterId: 'nooby',
       onlineLobby: this.online.lobby,
+      donateTab: this.save.lang === 'vi' ? 'vn' : 'intl',
       result: null,
     };
 
@@ -168,6 +169,21 @@ class MemeFightApp {
     this.refreshScreen();
     this.lastFrameTime = performance.now();
     requestAnimationFrame(this.loop);
+  }
+
+  private fallbackCopy(text: string): void {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch {
+      // Ignore copy failure in restricted sandboxes
+    }
+    document.body.removeChild(ta);
   }
 
   private showToast(msg: string): void {
@@ -428,6 +444,26 @@ class MemeFightApp {
           this.online.disconnect();
         }
         this.goScreen(this.currentMatch.mode === 'campaign' ? 'campaign' : 'title');
+      },
+      openDonate: () => {
+        this.uiState.donateTab = this.save.lang === 'vi' ? 'vn' : 'intl';
+        this.goScreen('donate');
+      },
+      setDonateTab: (tab) => {
+        this.uiState.donateTab = tab;
+        this.refreshScreen();
+      },
+      copyDonateText: (text, toastMsg) => {
+        const done = () => this.showToast(toastMsg);
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {
+            this.fallbackCopy(text);
+            done();
+          });
+        } else {
+          this.fallbackCopy(text);
+          done();
+        }
       },
     });
   }

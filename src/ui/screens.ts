@@ -1,5 +1,6 @@
 import { FIGHTER_ORDER, FIGHTERS } from '../data/fighters.ts';
 import { CAMPAIGN_CHAPTERS, STAGES, STAGE_ORDER } from '../data/stages.ts';
+import { SUPPORT_CONFIG } from '../data/support.ts';
 import type { AIDifficulty, FighterGroup, FighterId, StageId, WeaponId } from '../data/types.ts';
 import { WEAPON_ORDER, WEAPONS } from '../data/weapons.ts';
 import { getFighterText, getStageText, getWeaponText, t } from '../i18n/translations.ts';
@@ -15,11 +16,13 @@ export type ScreenName =
   | 'armory'
   | 'vs'
   | 'controls'
+  | 'donate'
   | 'playing'
   | 'paused'
   | 'result';
 
 export type VsTab = 'cpu' | 'local' | 'online';
+export type DonateTab = 'vn' | 'intl';
 
 export interface ResultInfo {
   won: boolean;
@@ -50,6 +53,7 @@ export interface UIState {
   commandGroup: FighterGroup | 'all';
   commandFighterId: FighterId;
   onlineLobby: OnlineLobbyState;
+  donateTab: DonateTab;
   result: ResultInfo | null;
 }
 
@@ -84,6 +88,9 @@ export interface UIActions {
   resumeMatch: () => void;
   rematch: () => void;
   quitToMenu: () => void;
+  openDonate: () => void;
+  setDonateTab: (tab: DonateTab) => void;
+  copyDonateText: (text: string, toastMsg: string) => void;
 }
 
 function drawPortraitInto(canvas: HTMLCanvasElement, fighterId: FighterId): void {
@@ -178,6 +185,7 @@ export function renderScreen(root: HTMLElement, state: UIState, actions: UIActio
         <div class="title-top-bar">
           <div class="coin-pill">🪙 ${save.coins}</div>
           <div class="row">
+            ${SUPPORT_CONFIG.enabled ? `<button class="comic-btn small" id="btn-donate">${t(lang, 'btnDonate')}</button>` : ''}
             <button class="comic-btn cyan small" id="btn-lang">${t(lang, 'langBtn')}</button>
             <button class="comic-btn dark small" id="btn-mute">${save.muted ? t(lang, 'soundOff') : t(lang, 'soundOn')}</button>
           </div>
@@ -195,6 +203,7 @@ export function renderScreen(root: HTMLElement, state: UIState, actions: UIActio
         </div>
       </div>
     `;
+    root.querySelector('#btn-donate')?.addEventListener('click', () => { actions.click(); actions.openDonate(); });
     root.querySelector('#btn-lang')?.addEventListener('click', () => { actions.click(); actions.toggleLang(); });
     root.querySelector('#btn-mute')?.addEventListener('click', actions.toggleMute);
     root.querySelector('#btn-campaign')?.addEventListener('click', () => { actions.click(); actions.go('campaign'); });
@@ -635,6 +644,70 @@ export function renderScreen(root: HTMLElement, state: UIState, actions: UIActio
     });
     root.querySelectorAll<HTMLButtonElement>('[data-cf]').forEach((b) => {
       b.addEventListener('click', () => { actions.click(); actions.setCommandFighter(b.dataset.cf as FighterId); });
+    });
+    return;
+  }
+
+  if (screen === 'donate') {
+    const isVn = state.donateTab === 'vn';
+    root.innerHTML = `
+      <div class="panel-screen donate-panel">
+        <div class="panel-header">
+          <h2>${t(lang, 'donateHeader')}</h2>
+          <div class="row">
+            <button class="comic-btn cyan small" id="btn-lang">${t(lang, 'langBtn')}</button>
+            <button class="comic-btn dark small" id="btn-back">${t(lang, 'back')}</button>
+          </div>
+        </div>
+        <div class="donate-tabs">
+          <button class="comic-btn small ${isVn ? 'primary' : 'dark'}" id="tab-donate-vn">${t(lang, 'donateTabVn')}</button>
+          <button class="comic-btn small ${!isVn ? 'primary' : 'dark'}" id="tab-donate-intl">${t(lang, 'donateTabIntl')}</button>
+        </div>
+        <div class="donate-body">
+          ${
+            isVn
+              ? `
+                <div class="donate-vn-grid">
+                  <div class="donate-qr-frame">
+                    <img src="${SUPPORT_CONFIG.vn.qrSrc}" alt="VietQR ${SUPPORT_CONFIG.vn.bankName} ${SUPPORT_CONFIG.vn.accountNo}" class="donate-qr-img" />
+                  </div>
+                  <div class="donate-info-col">
+                    <p class="donate-desc">${t(lang, 'donateVnDesc')}</p>
+                    <div class="donate-kv-list">
+                      <div class="donate-kv"><span>${t(lang, 'donateBankLabel')}</span><b>${SUPPORT_CONFIG.vn.bankName}</b></div>
+                      <div class="donate-kv"><span>${t(lang, 'donateAcctLabel')}</span><b class="donate-acct">${SUPPORT_CONFIG.vn.accountNo}</b></div>
+                      <div class="donate-kv"><span>${t(lang, 'donateOwnerLabel')}</span><b>${SUPPORT_CONFIG.vn.accountName}</b></div>
+                      <div class="donate-kv"><span>${t(lang, 'donateNoteLabel')}</span><b>${SUPPORT_CONFIG.vn.transferNote}</b></div>
+                    </div>
+                    <button class="comic-btn primary" id="btn-copy-stk">${t(lang, 'donateCopyStk')}</button>
+                  </div>
+                </div>
+              `
+              : `
+                <div class="donate-intl-card">
+                  <p class="donate-desc">${t(lang, 'donateIntlDesc')}</p>
+                  <div class="donate-platform-pill">${SUPPORT_CONFIG.intl.platformName}</div>
+                  <div class="row" style="justify-content:center;flex-wrap:wrap">
+                    <a class="comic-btn primary donate-link-btn" href="${SUPPORT_CONFIG.intl.url}" target="_blank" rel="noopener noreferrer">${t(lang, 'donateOpenPaypal')}</a>
+                    <button class="comic-btn dark" id="btn-copy-link">${t(lang, 'donateCopyLink')}</button>
+                  </div>
+                </div>
+              `
+          }
+        </div>
+      </div>
+    `;
+    root.querySelector('#btn-lang')?.addEventListener('click', () => { actions.click(); actions.toggleLang(); });
+    root.querySelector('#btn-back')?.addEventListener('click', () => { actions.click(); actions.go('title'); });
+    root.querySelector('#tab-donate-vn')?.addEventListener('click', () => { actions.click(); actions.setDonateTab('vn'); });
+    root.querySelector('#tab-donate-intl')?.addEventListener('click', () => { actions.click(); actions.setDonateTab('intl'); });
+    root.querySelector('#btn-copy-stk')?.addEventListener('click', () => {
+      actions.click();
+      actions.copyDonateText(SUPPORT_CONFIG.vn.accountNo, t(lang, 'donateCopiedStk', { stk: SUPPORT_CONFIG.vn.accountNo }));
+    });
+    root.querySelector('#btn-copy-link')?.addEventListener('click', () => {
+      actions.click();
+      actions.copyDonateText(SUPPORT_CONFIG.intl.url, t(lang, 'donateCopiedLink'));
     });
     return;
   }
