@@ -5,6 +5,7 @@ Game đối kháng 2D phong cách comic full-color lấy cảm hứng từ **Sha
 ## Link chơi & tải xuống
 - **Chơi ngay (Cloudflare Pages):** https://meme-fight.pages.dev
 - **Chơi ngay (GitHub Pages):** https://mintri2002.github.io/meme-fight/
+- **Chơi & tải trên itch.io:** https://mintri2002.itch.io/meme-fight-dojo-of-rizz
 - **Tải Android APK & gói itch.io mới nhất:** https://github.com/mintri2002/meme-fight/releases/latest
 - **Online Room Server (Cloudflare Workers + Durable Objects):** `wss://meme-fight-online.meme-fight-server.workers.dev`
 - **Hướng dẫn phát hành chi tiết:** [DEPLOY.md](./DEPLOY.md)
@@ -30,6 +31,7 @@ npm run typecheck    # Kiểm tra TypeScript
 npm run test:sim     # Chạy 12 bài test mô phỏng chiến đấu & đủ 80 nhân vật
 npm run build        # Build production ra dist/
 npm run pack:itch    # Đóng gói release/meme-fight-itch.zip
+npm run deploy:itch  # Build & đẩy thẳng bản HTML5 lên itch.io qua butler
 npm run cap:sync     # Đồng bộ web assets sang project Android
 ```
 

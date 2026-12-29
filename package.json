@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test:sim": "node scripts/verify-sim.ts",
     "pack:itch": "npm run build && node scripts/pack-itch.mjs",
+    "deploy:itch": "npm run build && butler push dist mintri2002/meme-fight-dojo-of-rizz:html5 --ignore _headers",
     "deploy:cf": "npm run build && npx wrangler pages deploy dist --project-name meme-fight",
     "cap:sync": "npm run build && npx cap sync android"
   },

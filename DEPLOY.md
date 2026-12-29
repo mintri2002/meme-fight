@@ -5,6 +5,7 @@
 * **GitHub Repository:** https://github.com/mintri2002/meme-fight
 * **Chơi ngay (Cloudflare Pages):** https://meme-fight.pages.dev
 * **Chơi ngay (GitHub Pages):** https://mintri2002.github.io/meme-fight/
+* **itch.io (Web HTML5 + Android APK):** https://mintri2002.itch.io/meme-fight-dojo-of-rizz
 * **Online Room Server (Cloudflare Workers + Durable Objects):** `wss://meme-fight-online.meme-fight-server.workers.dev`
 * **Tải Android APK & gói itch.io mới nhất:** https://github.com/mintri2002/meme-fight/releases/latest
 
@@ -35,22 +36,32 @@ Mỗi khi bạn `git push` code mới lên nhánh `main`, GitHub Actions sẽ **
 
 ---
 
-## 2. Đăng lên itch.io (cộng đồng game indie & nhận góp ý)
+## 2. Đăng & cập nhật trên itch.io (bằng `butler` CLI)
 
-Dùng file **`release/meme-fight-itch.zip`** *(đã đóng gói sẵn trong repo cục bộ, hoặc tải từ [Releases → latest](https://github.com/mintri2002/meme-fight/releases/latest))*. Gói zip này đã loại bỏ `_headers` để nhúng iframe trên itch.io không bị chặn.
+Trang game đã tạo tại **https://mintri2002.itch.io/meme-fight-dojo-of-rizz** (`mintri2002/meme-fight-dojo-of-rizz`).
 
-1. Vào https://itch.io/game/new
-2. **Title:** `Meme Fight: Dojo of Rizz`
-3. **Kind of project:** chọn **`HTML`**.
-4. **Uploads:** tải lên **`release/meme-fight-itch.zip`** và tick **`This file will be played in the browser`**.
-5. **Embed options:**
+### Đẩy bản mới bằng 1 lệnh (`butler`)
+```bash
+# Đẩy bản Web HTML5 (tự build & bỏ _headers)
+npm run deploy:itch
+
+# Đẩy bản Android APK
+butler push release/meme-fight-android.apk mintri2002/meme-fight-dojo-of-rizz:android
+```
+
+### Thiết lập lần đầu trên trang edit itch.io
+*(Hoặc tải thủ công **`release/meme-fight-itch.zip`** từ [Releases → latest](https://github.com/mintri2002/meme-fight/releases/latest) nếu không dùng `butler`.)*
+
+1. Vào trang chỉnh sửa game (`meme-fight-dojo-of-rizz`) và tải lại trang (F5).
+2. **Uploads:** tick **`This file will be played in the browser`** ở kênh `html5` (và kiểm tra `Android` đã tick ở kênh `android`).
+3. **Embed options:**
    * Chọn **`Embed in page`**.
    * **Viewport dimensions:** **`1280 × 720`**.
    * Tick chọn: **`Mobile friendly`**, **`Automatically start on page load`**, **`Fullscreen button`**.
    * **Orientation (mobile):** **`Landscape`**.
-6. **Cover image:** tải lên **`docs/cover-itch.jpg`** *(hoặc `public/icon.svg`)*.
-7. **Tags:** `fighting`, `meme`, `2d`, `anime`, `arcade`, `local-multiplayer`, `html5`.
-8. Bấm **Save & view page** (đổi Draft → Public khi sẵn sàng).
+4. **Cover image:** tải lên **`docs/cover-itch.jpg`** *(hoặc `public/icon.svg`)*.
+5. **Tags:** `fighting`, `meme`, `2d`, `anime`, `arcade`, `local-multiplayer`, `html5`.
+6. Bấm **Save & view page** (đổi Draft → Public khi sẵn sàng).
 
 ### Gợi ý mô tả đăng itch.io (VI / EN)
 
