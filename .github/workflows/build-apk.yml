@@ -75,3 +75,21 @@ jobs:
               --title "Meme Fight: Dojo of Rizz — Bản mới nhất" \
               --notes "File cài đặt offline cho Android (\`meme-fight-android.apk\`) và gói HTML5 cho itch.io (\`meme-fight-itch.zip\`). Tự động build từ nhánh \`main\`."
           fi
+
+      - name: Push HTML5 & Android to itch.io (optional)
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_TARGET: mintri2002/meme-fight-dojo-of-rizz
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then
+            echo "BUTLER_API_KEY secret not set; skipping itch.io auto-push."
+            exit 0
+          fi
+          curl -fSL -o butler.zip "https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default"
+          mkdir -p "$RUNNER_TEMP/butler"
+          unzip -q butler.zip -d "$RUNNER_TEMP/butler"
+          rm -f butler.zip
+          chmod +x "$RUNNER_TEMP/butler/butler"
+          "$RUNNER_TEMP/butler/butler" push dist "${ITCH_TARGET}:html5" --ignore "_headers" --userversion "1.0.${GITHUB_RUN_NUMBER}"
+          "$RUNNER_TEMP/butler/butler" push release/meme-fight-android.apk "${ITCH_TARGET}:android" --userversion "1.0.${GITHUB_RUN_NUMBER}"
+          "$RUNNER_TEMP/butler/butler" status "${ITCH_TARGET}"

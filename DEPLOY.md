@@ -87,3 +87,34 @@ butler push release/meme-fight-android.apk mintri2002/meme-fight-dojo-of-rizz:an
 
 * **APK offline:** Tải **`meme-fight-android.apk`** từ [Releases → latest](https://github.com/mintri2002/meme-fight/releases/latest) → mở file `.apk` → cho phép cài ứng dụng không rõ nguồn gốc.
 * **PWA nhanh không cần cài APK:** Mở https://meme-fight.pages.dev bằng Chrome trên điện thoại → menu `⋮` → **Thêm vào màn hình chính (Install app)** → xoay ngang màn hình để chơi toàn màn hình.
+
+---
+
+## 4. Tự động hóa 1 lệnh (`npm run deploy:all`) & GitHub Secrets
+
+### Deploy cục bộ 1 lệnh (đã xác thực sẵn `wrangler` + `butler`)
+```bash
+npm run deploy:all       # typecheck -> test:sim -> pack:itch -> Cloudflare Pages -> itch.io (html5)
+npm run deploy:all:full  # như trên + deploy Online Worker (server/) + đẩy Android APK lên itch.io
+```
+
+### Tự động 100% trên GitHub Actions khi `git push main`
+Hai workflow đã gắn sẵn bước tùy chọn (không làm hỏng CI nếu chưa thêm secret):
+- `gh secret set BUTLER_API_KEY --repo mintri2002/meme-fight` *(lấy tại https://itch.io/user/settings/api-keys)* → tự đẩy cả `:html5` và `:android` lên itch.io.
+- `gh secret set CLOUDFLARE_API_TOKEN --repo mintri2002/meme-fight` & `gh secret set CLOUDFLARE_ACCOUNT_ID --repo mintri2002/meme-fight` → tự deploy Cloudflare Pages từ GitHub Actions.
+
+---
+
+## 5. Vercel & Netlify (tự động từ GitHub, 1-click)
+
+Đã cấu hình sẵn **`vercel.json`** và **`netlify.toml`** (build `npm run build`, output `dist`). Chỉ cần vào [Vercel](https://vercel.com/new) hoặc [Netlify](https://app.netlify.com/start) → **Import repo `mintri2002/meme-fight`** là tự động deploy mỗi lần push GitHub.
+
+---
+
+## 6. Checklist đăng thủ công lên Newgrounds, Game Jolt & Kho Android APK
+
+Dùng chung 3 file đã chuẩn bị sẵn:
+- **HTML5 ZIP:** `release/meme-fight-itch.zip` *(viewport **`1280 × 720`**, hướng **`Landscape`**, hỗ trợ mobile)*
+- **Android APK:** `release/meme-fight-android.apk` *(hoặc tải mới nhất từ [Releases → latest](https://github.com/mintri2002/meme-fight/releases/latest))*
+- **Ảnh bìa:** `docs/cover-itch.jpg`
+- **Mô tả & tags:** copy trực tiếp từ mục **Gợi ý mô tả đăng itch.io (VI / EN)** ở trên.

@@ -12,6 +12,8 @@
     "pack:itch": "npm run build && node scripts/pack-itch.mjs",
     "deploy:itch": "npm run build && butler push dist mintri2002/meme-fight-dojo-of-rizz:html5 --ignore _headers",
     "deploy:cf": "npm run build && npx wrangler pages deploy dist --project-name meme-fight",
+    "deploy:all": "node scripts/deploy-all.mjs",
+    "deploy:all:full": "node scripts/deploy-all.mjs --server --apk",
     "cap:sync": "npm run build && npx cap sync android"
   },
   "dependencies": {
