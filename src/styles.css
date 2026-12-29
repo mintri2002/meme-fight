@@ -1,0 +1,1190 @@
+:root {
+  --bg-dark: #0e0b1e;
+  --panel: rgba(20, 14, 42, 0.92);
+  --panel-light: rgba(42, 30, 82, 0.88);
+  --outline: #141026;
+  --yellow: #ffe047;
+  --pink: #ff4d6d;
+  --cyan: #22d3ee;
+  --green: #4ade80;
+  --purple: #a855f7;
+  --orange: #fb923c;
+  --text: #fff8e7;
+  --muted: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: var(--text);
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* === COMIC BUTTONS & PANELS === */
+.comic-btn {
+  appearance: none;
+  border: 3px solid var(--outline);
+  border-radius: 12px;
+  background: var(--yellow);
+  color: #0f0a1e;
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.48), 0 4px 0 var(--outline);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+}
+
+.comic-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 6px 0 var(--outline);
+}
+
+.comic-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--outline);
+}
+
+.comic-btn.primary {
+  background: linear-gradient(135deg, #f43f5e, #f97316);
+  color: #fff;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+}
+
+.comic-btn.cyan {
+  background: linear-gradient(135deg, #06b6d4, #22d3ee);
+  color: #0f0a1e;
+}
+
+.comic-btn.purple {
+  background: linear-gradient(135deg, #9333ea, #c084fc);
+  color: #fff;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+}
+
+.comic-btn.dark {
+  background: #272047;
+  color: #f8fafc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.comic-btn.small {
+  padding: 7px 13px;
+  font-size: 0.84rem;
+  border-width: 2.5px;
+  box-shadow: 0 3px 0 var(--outline);
+}
+
+.comic-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.comic-card {
+  background: var(--panel);
+  border: 3.5px solid var(--outline);
+  border-radius: 18px;
+  box-shadow: 0 8px 0 rgba(10, 6, 22, 0.72);
+  padding: 16px;
+}
+
+/* === SCREEN LAYER === */
+.screen-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.screen-layer > * {
+  pointer-events: auto;
+}
+
+/* === TITLE SCREEN === */
+.title-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10px 26px;
+  background: linear-gradient(180deg, rgba(14, 11, 30, 0.35), rgba(14, 11, 30, 0.65));
+}
+
+.title-top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 14, 42, 0.88);
+  border: 3px solid var(--outline);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 900;
+  color: var(--yellow);
+  box-shadow: 0 4px 0 var(--outline);
+}
+
+.title-hero {
+  text-align: center;
+  background: rgba(12, 8, 28, 0.62);
+  backdrop-filter: blur(4px);
+  padding: 18px 28px;
+  border-radius: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+}
+
+.title-badge {
+  display: inline-block;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--outline);
+  margin-bottom: 8px;
+}
+
+.title-hero h1 {
+  margin: 0;
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--yellow);
+  text-shadow:
+    -3px -3px 0 var(--outline),
+    3px -3px 0 var(--outline),
+    -3px 3px 0 var(--outline),
+    3px 3px 0 var(--outline),
+    0 6px 0 var(--outline);
+}
+
+.title-sub {
+  margin: 10px 0 0;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  line-height: 1.4;
+  color: #f8fafc;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.title-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 780px;
+  padding: 12px 16px;
+  background: rgba(12, 8, 28, 0.62);
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+.title-menu .comic-btn {
+  min-width: 158px;
+  padding: 12px 22px;
+  font-size: 1rem;
+}
+
+/* === FULL MODAL SCREENS (Campaign, Armory, VS, Controls) === */
+.panel-screen {
+  width: min(1080px, 100%);
+  max-height: 94%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(15, 11, 32, 0.97);
+  border: 3.5px solid var(--outline);
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 10px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 900;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--yellow);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  gap: 14px;
+}
+
+/* === CAMPAIGN MAP === */
+.map-grid {
+  flex: 1.3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+}
+
+.map-node {
+  position: relative;
+  border: 2.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 11px;
+  background: #1e1742;
+  color: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 4px 0 var(--outline);
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+.map-node.selected {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 2.5px var(--yellow), 0 4px 0 var(--outline);
+  transform: translateY(-2px);
+}
+
+.map-node.locked {
+  opacity: 0.48;
+  filter: grayscale(0.6);
+}
+
+.map-node .node-idx {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+.map-node .node-boss {
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--yellow);
+  margin: 2px 0;
+}
+
+.map-node .node-stage {
+  font-size: 0.84rem;
+  line-height: 1.3;
+  color: #e2e8f0;
+  margin-top: 4px;
+}
+
+.map-node .node-stars {
+  margin-top: 5px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.boss-preview {
+  flex: 0.9;
+  background: #1e1742;
+  border: 2.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-head-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.portrait-canvas {
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  border: 3px solid var(--outline);
+  background: #1b1335;
+  flex-shrink: 0;
+}
+
+.preview-title {
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.32rem;
+  color: var(--yellow);
+  line-height: 1.15;
+}
+
+.preview-sub {
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
+.preview-quote {
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #f8fafc;
+  background: rgba(0, 0, 0, 0.32);
+  border-left: 4px solid var(--pink);
+  padding: 8px 11px;
+  border-radius: 6px;
+}
+
+.reward-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.tag {
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+/* === ARMORY === */
+.armory-left {
+  width: 240px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.armory-preview-canvas {
+  width: 100%;
+  height: 220px;
+  background: radial-gradient(circle at 50% 60%, #3b1d6a, #120b26);
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.stat-lv {
+  font-size: 0.72rem;
+  color: var(--cyan);
+}
+
+.weapon-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 10px;
+  align-content: start;
+}
+
+.weapon-card {
+  background: #1e1742;
+  border: 2.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.weapon-card.equipped {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px var(--green);
+}
+
+.weapon-card.locked {
+  opacity: 0.58;
+}
+
+.weapon-name {
+  font-weight: 900;
+  color: var(--yellow);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.weapon-desc {
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+/* === VS SETUP === */
+.tab-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  border: 3px solid var(--outline);
+  border-radius: 10px;
+  padding: 6px 14px;
+  background: #231942;
+  color: var(--muted);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--cyan);
+  color: var(--outline);
+}
+
+.vs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.roster-scroll {
+  max-height: 152px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 7px;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.skill-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 112px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.skill-chip {
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 4px 10px;
+  background: #231942;
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skill-chip.active {
+  background: var(--cyan);
+  color: #0f0a1e;
+  border-color: var(--outline);
+}
+
+.roster-card {
+  background: var(--panel-light);
+  border: 3px solid var(--outline);
+  border-radius: 12px;
+  padding: 6px 4px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.roster-card.p1 {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 2px var(--pink);
+}
+
+.roster-card.p2 {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px var(--cyan);
+}
+
+.roster-card.locked {
+  opacity: 0.4;
+}
+
+.roster-card canvas {
+  width: 50px;
+  height: 50px;
+  display: block;
+  margin: 0 auto 2px;
+}
+
+.roster-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.online-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 2.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.text-input {
+  background: #0e0a20;
+  color: var(--text);
+  border: 2.5px solid var(--outline);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.text-input.code {
+  width: 112px;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 0.16em;
+  color: var(--yellow);
+}
+
+.text-input.url {
+  flex: 1;
+  min-width: 180px;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+/* === IN-MATCH HUD === */
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 0
+    max(14px, env(safe-area-inset-left));
+}
+
+.hud-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 12px;
+}
+
+.hud-fighter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-fighter-wrap.right {
+  flex-direction: row-reverse;
+}
+
+.hud-portrait {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  border: 3.5px solid var(--outline);
+  background: radial-gradient(circle at 50% 40%, #3b1d6a, #140c2b);
+  box-shadow: 0 4px 0 var(--outline);
+  flex-shrink: 0;
+}
+
+.hud-fighter {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.combo-badge {
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  color: var(--yellow);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+  min-height: 22px;
+}
+
+.vs-faceoff {
+  position: relative;
+  width: 100%;
+  height: 152px;
+  background:
+    radial-gradient(circle at 50% 60%, rgba(168, 85, 247, 0.35), transparent 62%),
+    linear-gradient(135deg, rgba(255, 77, 109, 0.2), rgba(16, 11, 34, 0.85) 50%, rgba(34, 211, 238, 0.2));
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.vs-faceoff canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vs-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 2.1rem;
+  color: var(--yellow);
+  text-shadow: -3px -3px 0 var(--outline), 3px -3px 0 var(--outline), -3px 3px 0 var(--outline), 3px 3px 0 var(--outline), 0 5px 0 var(--outline);
+  pointer-events: none;
+}
+
+.ult-ready-tag {
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: var(--outline);
+  background: var(--yellow);
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  padding: 1px 7px;
+  animation: pulseUlt 0.65s infinite alternate;
+}
+
+.boss-full-preview {
+  width: 100%;
+  height: 156px;
+  border-radius: 12px;
+  border: 3px solid var(--outline);
+  background: radial-gradient(circle at 50% 65%, rgba(255, 224, 71, 0.22), #140d29 72%);
+  display: block;
+}
+
+.map-node-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-portrait {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 2.5px solid var(--outline);
+  background: #1b1335;
+  flex-shrink: 0;
+}
+
+.hp-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.14) 0 8px, transparent 8px 16px),
+    linear-gradient(90deg, #ff4d6d, #ff8c42);
+}
+
+.hud-fighter.right .hp-fill {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.14) 0 8px, transparent 8px 16px),
+    linear-gradient(90deg, #22d3ee, #3b82f6);
+}
+
+.hud-fighter.right {
+  align-items: flex-end;
+}
+
+.hud-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 900;
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+.round-orbs {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.orb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2.5px solid var(--outline);
+  background: #272047;
+}
+
+.orb.won {
+  background: var(--yellow);
+  box-shadow: 0 0 8px var(--yellow);
+}
+
+.bar-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(18px, 3vh, 26px);
+  background: #1b1335;
+  border: 3.5px solid var(--outline);
+  border-radius: 8px;
+  overflow: hidden;
+  transform: skewX(-12deg);
+}
+
+.hud-fighter.right .bar-frame {
+  transform: skewX(12deg);
+}
+
+.hp-trail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: var(--yellow);
+  transition: width 0.28s ease-out;
+}
+
+.hp-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #ff4d6d, #ff8c42);
+}
+
+.hud-fighter.right .hp-fill,
+.hud-fighter.right .hp-trail {
+  right: 0;
+  left: auto;
+  background: linear-gradient(90deg, #22d3ee, #3b82f6);
+}
+
+.hud-fighter.right .hp-trail {
+  background: var(--yellow);
+}
+
+.sub-bars {
+  display: flex;
+  gap: 6px;
+  width: 82%;
+}
+
+.mini-bar {
+  position: relative;
+  height: 8px;
+  flex: 1;
+  background: #15102a;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mini-bar .fill-guard {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #38bdf8;
+}
+
+.mini-bar .fill-rizz {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #a855f7, #f472b6, #ffe047);
+}
+
+.mini-bar.rizz-ready {
+  box-shadow: 0 0 10px var(--yellow);
+  border-color: var(--yellow);
+}
+
+.hud-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.timer-box {
+  min-width: 62px;
+  text-align: center;
+  padding: 4px 10px;
+  background: var(--yellow);
+  color: var(--outline);
+  border: 3.5px solid var(--outline);
+  border-radius: 12px;
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+  line-height: 1;
+  box-shadow: 0 4px 0 var(--outline);
+}
+
+.hud-mini-actions {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.ping-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(20, 14, 42, 0.85);
+  border: 2px solid var(--outline);
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--green);
+}
+
+/* === MODAL (Pause & Post-match) === */
+.modal-card {
+  width: min(460px, 94%);
+  background: rgba(18, 12, 38, 0.96);
+  border: 4px solid var(--outline);
+  border-radius: 22px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 12px 0 rgba(8, 4, 18, 0.82);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--yellow);
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  font-size: 0.88rem;
+}
+
+.controls-card {
+  background: #1e1742;
+  border: 2.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 12px 14px;
+  line-height: 1.75;
+  color: #f1f5f9;
+}
+
+kbd {
+  display: inline-block;
+  background: #0b071a;
+  color: var(--yellow);
+  border: 2px solid var(--outline);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-family: monospace;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+/* === TOUCH CONTROLS === */
+.touch-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.touch-joy-zone {
+  pointer-events: auto;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.touch-joy-base {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: rgba(20, 14, 42, 0.48);
+  border: 3px solid rgba(255, 255, 255, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.touch-joy-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 224, 71, 0.85);
+  border: 3px solid var(--outline);
+}
+
+.touch-btn-grid {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 62px);
+  grid-template-rows: repeat(2, 62px);
+  gap: 10px;
+  align-items: center;
+  justify-items: center;
+}
+
+.t-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid var(--outline);
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, system-ui, sans-serif;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 1.5px 1.5px 0 var(--outline);
+  background: rgba(30, 20, 62, 0.8);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 0 rgba(10, 6, 22, 0.72);
+}
+
+.t-btn.pressed {
+  transform: scale(0.9);
+  filter: brightness(1.3);
+}
+
+.t-light { background: rgba(56, 189, 248, 0.88); font-size: 1.25rem; }
+.t-med { background: rgba(251, 146, 60, 0.9); font-size: 1.25rem; }
+.t-heavy { background: rgba(255, 77, 109, 0.92); font-size: 1.25rem; }
+.t-skill { background: rgba(74, 222, 128, 0.88); color: var(--outline); text-shadow: none; }
+.t-dash { background: rgba(192, 132, 252, 0.86); }
+.t-super { background: rgba(100, 116, 139, 0.72); opacity: 0.65; }
+
+.t-super.lv1-ready {
+  opacity: 1;
+  background: linear-gradient(135deg, #06b6d4, #a855f7);
+  box-shadow: 0 0 14px #22d3ee, 0 4px 0 rgba(10, 6, 22, 0.72);
+}
+
+.t-super.ready {
+  opacity: 1;
+  background: linear-gradient(135deg, #a855f7, #ff4d6d, #ffe047);
+  box-shadow: 0 0 20px var(--yellow);
+  animation: pulseUlt 0.65s infinite alternate;
+}
+
+.rizz-notch {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.78);
+  z-index: 2;
+}
+
+.key-hint-bar {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  background: rgba(15, 11, 32, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 5px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.skill-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.skill-item {
+  background: #1e1742;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #f1f5f9;
+}
+
+.skill-item b {
+  color: var(--yellow);
+  font-size: 0.9rem;
+}
+
+@keyframes pulseUlt {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* === TOAST === */
+.toast {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  background: var(--yellow);
+  color: var(--outline);
+  border: 3px solid var(--outline);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 var(--outline);
+}
+
+@media (max-width: 780px) {
+  .map-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel-body {
+    flex-direction: column;
+  }
+  .armory-left {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .armory-preview-canvas {
+    width: 140px;
+    height: 140px;
+  }
+  .roster-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+}

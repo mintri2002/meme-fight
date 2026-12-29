@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Build & release artifacts
+dist/
+release/
+.wrangler/
+server/.wrangler/
+
+# Android generated / local files
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.jks
+*.keystore
+
+# OS / Editor / Env
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
