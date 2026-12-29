@@ -10,6 +10,7 @@ export interface SupportConfig {
   intl: {
     platformName: string;
     url: string;
+    binancePayId: string;
   };
 }
 
@@ -25,5 +26,6 @@ export const SUPPORT_CONFIG: SupportConfig = {
   intl: {
     platformName: 'itch.io (PayPal)',
     url: 'https://mintri2002.itch.io/meme-fight-dojo-of-rizz',
+    binancePayId: '212961998',
   },
 };

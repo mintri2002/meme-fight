@@ -1330,6 +1330,33 @@ kbd {
   justify-content: center;
 }
 
+.donate-binance-box {
+  width: min(420px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(15, 11, 32, 0.72);
+  border: 2px solid rgba(255, 224, 71, 0.35);
+}
+
+.donate-binance-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.donate-binance-meta .donate-acct {
+  color: var(--yellow);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
 @media (max-width: 620px) {
   .donate-vn-grid {
     grid-template-columns: 1fr;

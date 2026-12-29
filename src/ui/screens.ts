@@ -691,6 +691,19 @@ export function renderScreen(root: HTMLElement, state: UIState, actions: UIActio
                     <a class="comic-btn primary donate-link-btn" href="${SUPPORT_CONFIG.intl.url}" target="_blank" rel="noopener noreferrer">${t(lang, 'donateOpenPaypal')}</a>
                     <button class="comic-btn dark" id="btn-copy-link">${t(lang, 'donateCopyLink')}</button>
                   </div>
+                  ${
+                    SUPPORT_CONFIG.intl.binancePayId
+                      ? `
+                        <div class="donate-binance-box">
+                          <div class="donate-binance-meta">
+                            <span>${t(lang, 'donateBinanceLabel')}</span>
+                            <b class="donate-acct">${SUPPORT_CONFIG.intl.binancePayId}</b>
+                          </div>
+                          <button class="comic-btn small" id="btn-copy-binance">${t(lang, 'donateCopyBinance')}</button>
+                        </div>
+                      `
+                      : ''
+                  }
                 </div>
               `
           }
@@ -708,6 +721,13 @@ export function renderScreen(root: HTMLElement, state: UIState, actions: UIActio
     root.querySelector('#btn-copy-link')?.addEventListener('click', () => {
       actions.click();
       actions.copyDonateText(SUPPORT_CONFIG.intl.url, t(lang, 'donateCopiedLink'));
+    });
+    root.querySelector('#btn-copy-binance')?.addEventListener('click', () => {
+      actions.click();
+      actions.copyDonateText(
+        SUPPORT_CONFIG.intl.binancePayId,
+        t(lang, 'donateCopiedBinance', { id: SUPPORT_CONFIG.intl.binancePayId })
+      );
     });
     return;
   }

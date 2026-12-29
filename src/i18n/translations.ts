@@ -145,6 +145,9 @@ const VI_TEXT = {
   donateOpenPaypal: '💖 ỦNG HỘ QUA PAYPAL (ITCH.IO)',
   donateCopyLink: '📋 COPY LINK',
   donateCopiedLink: 'Đã copy link ủng hộ!',
+  donateBinanceLabel: 'Binance Pay ID (0% phí)',
+  donateCopyBinance: '📋 COPY ID',
+  donateCopiedBinance: 'Đã copy Binance Pay ID: {id}',
 };
 
 const EN_TEXT: typeof VI_TEXT = {
@@ -269,6 +272,9 @@ const EN_TEXT: typeof VI_TEXT = {
   donateOpenPaypal: '💖 DONATE VIA PAYPAL (ITCH.IO)',
   donateCopyLink: '📋 COPY LINK',
   donateCopiedLink: 'Copied support link!',
+  donateBinanceLabel: 'Binance Pay ID (0% fee)',
+  donateCopyBinance: '📋 COPY ID',
+  donateCopiedBinance: 'Copied Binance Pay ID: {id}',
 };
 
 export type TextKey = keyof typeof VI_TEXT;
